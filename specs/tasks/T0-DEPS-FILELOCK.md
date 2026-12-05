@@ -49,3 +49,41 @@ ruff check tests/test_dep_advisory_floors.py && python -m pytest tests/test_dep_
 - Assertion: the floor tests pass and the full pin set resolves with no conflict.
 
 ## Attempt evidence
+
+Attempt 1. RED at 44a4625: `test_requirements_pin_meets_advisory_floor[filelock]` failed on the 4.2.1 pin (`filelock==4.2.1 is below 4.3.0`); the other 6 tests passed.
+
+| Acceptance item | Proving test or command | Result |
+|---|---|---|
+| 1. `ADVISORY_FLOORS` entry for filelock; floor test RED on main, green on candidate | `pytest tests/test_dep_advisory_floors.py`: RED 1 failed at 44a4625; candidate 7 passed | pass |
+| 2. `requirements.txt` changes exactly one line | `git diff origin/main...HEAD -- requirements.txt`: `filelock` 4.2.1 -> 4.3.3 only | pass (reviewer-verified) |
+| 3. Full pin set resolves | DoD arm 3, `pip install --dry-run --ignore-installed --quiet -r requirements.txt`: exit 0 | pass |
+| 4. Doc entries and counts | CHANGELOG.md, CHANGELOG-history.md, SECURITY.md entries; CLAUDE.md 4023 tests / 231 files; `python scripts/verify_docs.py`: docs in sync | pass (reviewer-verified) |
+
+## PR summary
+
+### What
+This change pins `filelock` at 4.3.3 in `requirements.txt`. It also adds a 4.3.0 floor for that package to the advisory-floor test.
+
+### Why / Intent
+Dependabot alerts 246 to 275 report 30 advisories against `filelock` 4.2.1. GitHub published them on 4 December 2026. Version 4.3.0 fixes all 30.
+
+### How / Behaviour
+One pin line changes. The test reads `requirements.txt` and fails when the pin is below 4.3.0.
+
+### System impact
+The package is transitive. `huggingface_hub`, `datasets` and `torch` require it. No project code imports it; the project uses its own `kb.utils.io.file_lock`.
+
+### Security
+The bump closes 30 advisories: 5 medium and 25 low. Version 4.3.3 also fixes a Unix symlink check that has no advisory. The accepted-advisory table stays empty.
+
+### Tests and review
+The new floor case failed on 4.2.1 and passes on 4.3.3. The DoD runs every test that reads `requirements.txt` or `SECURITY.md`, plus a dry-run resolve.
+
+### Risk
+Low. The change is a minor release of a lock library that only third-party packages call.
+
+### Ownership
+Card T0-DEPS-FILELOCK, goal g-20261205092722-dbecc6.
+
+### Docs
+CHANGELOG.md, CHANGELOG-history.md and SECURITY.md record the bump. CLAUDE.md shows 4023 tests.

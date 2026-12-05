@@ -17,6 +17,15 @@ Purpose: Full per-cycle bullet-level detail archive. CHANGELOG.md is the compact
 
 > Detailed per-cycle entries live here. High-level summaries remain in [CHANGELOG.md](CHANGELOG.md); full bullet-level detail belongs here.
 
+### 2026-12-05 — T0-DEPS-FILELOCK (Dependabot #246-#275)
+
+**Theme:** close the 30 filelock Dependabot alerts that the dependency-graph rescan opened on 2026-12-05, after GitHub published 30 filelock advisories on 2026-12-04 (5 medium, 25 low), all reported against `requirements.txt`.
+
+- **`filelock` 4.2.1 → 4.3.3.** 27 advisories are fixed in 4.3.0; GHSA-386w-3w6q-9c53 (#252, `FileLock` on Unix admits two holders after another user removes the lock file) is fixed in 4.2.12; GHSA-69rv-9gxw-r2jh, GHSA-gvhc-qmqx-22pq and GHSA-jcf5-mpj4-xfg8 affect 4.2.1-4.2.12 and are fixed in 4.3.0. The medium ones are #246 GHSA-jcf5-mpj4-xfg8, #248 GHSA-c7vg-7rqj-fjhq, #250 GHSA-cx2x-xp53-fq3w, #254 GHSA-22wc-j8c9-7gxg and #273 GHSA-fmp2-7mgr-gp5h. The pin is 4.3.3 rather than the first patched 4.3.0 because 4.3.3 adds a Unix security fix with no advisory filed (`FileLock` no longer follows a symlink at the lock path when creation is denied, tox-dev/filelock#1144) and 4.3.2 and 4.3.3 fix lock-release bugs; 4.3.3 was released on 2026-12-04, as with the soupsieve 4.1.1 pin of T0-DEPS-ADVISORIES. filelock is transitive only (`huggingface_hub` declares `filelock>=3.10.0`; `datasets` and `torch` declare no bound). The project's own lock is `kb.utils.io.file_lock`, and nothing in `src/kb/` imports filelock.
+- **Tests.** `tests/test_dep_advisory_floors.py`: new `ADVISORY_FLOORS` entry `filelock` (floor 4.3.0, all 30 GHSA ids) adds one parametrized case, which failed on the old 4.2.1 pin (RED at 44a4625).
+- **Verification.** `pip install --dry-run --ignore-installed -r requirements.txt` resolves the full pin set with no conflict.
+- **Tests:** 4022 → 4023 (+1); test files 231 (unchanged).
+
 ### 2026-12-05 — T0-DEPS-LXMLCLEAN (Dependabot #244-#245)
 
 **Theme:** close the two open Dependabot alerts on the repository's Security page (both medium), both reported against `requirements.txt` for `lxml_html_clean`.
