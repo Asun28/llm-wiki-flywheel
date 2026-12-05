@@ -1,7 +1,7 @@
 ---
 id: T0-DEPS-FILELOCK
 title: "`requirements.txt` pins filelock 4.3.3, closing Dependabot alerts #246-#275, and the advisory-floor test holds the pin at or above 4.3.0"
-status: todo
+status: merged
 branch: T0-DEPS-FILELOCK
 worktree: D:\wt\llm-wiki-flywheel\T0-DEPS-FILELOCK
 allow_paths:
