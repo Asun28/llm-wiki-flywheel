@@ -50,3 +50,41 @@ ruff check tests/test_dep_advisory_floors.py && python -m pytest tests/test_dep_
 - Assertion: the floor tests pass and the full pin set resolves with no conflict.
 
 ## Attempt evidence
+
+Attempt 1. RED at 0b988e1: `test_requirements_pin_meets_advisory_floor[lxml-html-clean]` failed on the 0.4.5 pin (`lxml-html-clean==0.4.5 is below 0.4.7`); the other 5 tests passed.
+
+| Acceptance item | Proving test or command | Result |
+|---|---|---|
+| 1. `ADVISORY_FLOORS` entry for lxml-html-clean; floor test RED on main, green on candidate | `pytest tests/test_dep_advisory_floors.py`: RED 1 failed at 0b988e1; candidate 6 passed | pass |
+| 2. `requirements.txt` changes exactly one line | `git diff origin/main...HEAD -- requirements.txt`: `lxml_html_clean` 0.4.5 -> 0.4.7 only | pass (reviewer-verified) |
+| 3. Full pin set resolves | DoD arm 3, `pip install --dry-run --ignore-installed --quiet -r requirements.txt`: exit 0 | pass |
+| 4. Doc entries and counts | CHANGELOG.md, CHANGELOG-history.md, SECURITY.md entries; CLAUDE.md 4022 tests / 231 files; `python scripts/verify_docs.py`: docs in sync | pass (reviewer-verified) |
+
+## PR summary
+
+### What
+This change pins `lxml_html_clean` at 0.4.7 in `requirements.txt`. It also adds a 0.4.7 floor for that package to the advisory-floor test.
+
+### Why / Intent
+Dependabot alerts #244 and #245 report two medium advisories against `lxml_html_clean` 0.4.5. Version 0.4.7 fixes both.
+
+### How / Behaviour
+One pin line changes. The test reads `requirements.txt` and fails when the pin is below 0.4.7.
+
+### System impact
+The package is transitive. `justext` under `trafilatura` requires it. No project code imports it or constructs a `Cleaner`.
+
+### Security
+The bump closes GHSA-5gvf-7wqf-r4cv and GHSA-vfhw-gfwp-vxfj. Neither precondition is reachable from project code. The accepted-advisory table stays empty.
+
+### Tests and review
+The new floor case failed on 0.4.5 and passes on 0.4.7. The DoD runs every test that reads `requirements.txt` or `SECURITY.md`, plus a dry-run resolve.
+
+### Risk
+Low. The release is a patch release of an HTML cleaner that the project does not call directly.
+
+### Ownership
+Card T0-DEPS-LXMLCLEAN, goal g-20261205090951-7b8778.
+
+### Docs
+CHANGELOG.md, CHANGELOG-history.md and SECURITY.md record the bump. CLAUDE.md shows 4022 tests.
