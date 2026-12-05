@@ -17,6 +17,15 @@ Purpose: Full per-cycle bullet-level detail archive. CHANGELOG.md is the compact
 
 > Detailed per-cycle entries live here. High-level summaries remain in [CHANGELOG.md](CHANGELOG.md); full bullet-level detail belongs here.
 
+### 2026-12-05 — T0-DEPS-LXMLCLEAN (Dependabot #244-#245)
+
+**Theme:** close the two open Dependabot alerts on the repository's Security page (both medium), both reported against `requirements.txt` for `lxml_html_clean`.
+
+- **`lxml_html_clean` 0.4.5 → 0.4.7.** #245 GHSA-5gvf-7wqf-r4cv (`Cleaner(safe_attrs_only=False)` keeps `javascript:` URLs in iframe `srcdoc` and SVG animation values) and #244 GHSA-vfhw-gfwp-vxfj (`Cleaner(comments=False)` keeps a comment that closes `<noscript>` in the browser, which allows XSS); both fixed in 0.4.7. The package is transitive only: `justext` (under `trafilatura`) requires `lxml[html_clean]>=4.4.2`. Nothing in `src/kb/` imports `lxml_html_clean` or constructs a `Cleaner`, so neither advisory's precondition is reachable from project code; the bump closes the alerts and keeps the CI `pip-audit` gate clean.
+- **Tests.** `tests/test_dep_advisory_floors.py`: new `ADVISORY_FLOORS` entry `lxml-html-clean` (floor 0.4.7, both GHSA ids) adds one parametrized case, which failed on the old 0.4.5 pin (RED at 0b988e1).
+- **Verification.** `pip install --dry-run --ignore-installed -r requirements.txt` resolves the full pin set with no conflict.
+- **Tests:** 4021 → 4022 (+1); test files 231 (unchanged).
+
 ### 2026-11-23 — T1-KBCITE-CHECK (new MCP tool `kb_check_citations`, #197)
 
 **Card:** T1-KBCITE-CHECK (goal g-20261123000322-ae85ae, T1, plan `plans/kb-cite-check.md`). Split out of #189 by owner decision 4.
