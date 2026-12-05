@@ -16,7 +16,7 @@ dod_command: ruff check tests/test_dep_advisory_floors.py && python -m pytest te
 dod_exit: 0
 requirements:
   - R1. `requirements.txt` shall pin `filelock==4.3.3`, and no other line of the file shall change.
-  - R2. `tests/test_dep_advisory_floors.py` shall fail when the pinned version of filelock in `requirements.txt` is below 4.3.0, the highest first patched version among the 30 advisories of alerts #246-#275.
+  - R2. `tests/test_dep_advisory_floors.py` shall fail when the pinned version of filelock in `requirements.txt` is below 4.3.0, the highest first patched version among the 30 advisories of Dependabot alerts 246-275.
   - R3. `SECURITY.md` (`Last reviewed`), `CHANGELOG.md` (Unreleased) and `CHANGELOG-history.md` shall each record this bump under this card id, naming the alert range and the advisory count, and the `State` line of `CLAUDE.md` shall match the collected test count and test-file count.
 acceptance:
   - 1. `test_dep_advisory_floors.py` has a `filelock` entry in `ADVISORY_FLOORS` (floor 4.3.0, all 30 GHSA ids); its parametrized floor test fails on `origin/main` (pin 4.2.1) and passes on the candidate (RED receipt). The existing checker tests keep passing. [R2] [dod arm 2]
