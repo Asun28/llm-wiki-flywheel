@@ -67,7 +67,7 @@ Faker==40.12.0
 fastmcp==3.4.10
 fastuuid==0.14.0
 feedparser==6.0.12
-filelock==4.2.1
+filelock==4.3.3
 filetype==1.2.0
 firecrawl-py==4.22.0
 flatbuffers==25.12.19
