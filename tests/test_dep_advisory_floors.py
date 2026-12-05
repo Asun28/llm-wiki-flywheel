@@ -27,6 +27,13 @@ ADVISORY_FLOORS = {
     ),
     "dnspython": ("2.9.2", ("GHSA-vvf4-9x63-8xvv",)),
     "opentelemetry-api": ("1.45.2", ("GHSA-mf5v-w3w3-f6cg",)),
+    "lxml-html-clean": (
+        "0.4.7",
+        (
+            "GHSA-5gvf-7wqf-r4cv",  # fixed 0.4.7
+            "GHSA-vfhw-gfwp-vxfj",  # fixed 0.4.7
+        ),
+    ),
 }
 
 _PIN = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*==\s*([^\s;#]+)")
