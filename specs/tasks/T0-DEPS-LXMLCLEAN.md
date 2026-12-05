@@ -1,7 +1,7 @@
 ---
 id: T0-DEPS-LXMLCLEAN
 title: "`requirements.txt` pins lxml_html_clean 0.4.7, closing Dependabot alerts #244 and #245, and the advisory-floor test holds the pin at or above 0.4.7"
-status: todo
+status: merged
 branch: T0-DEPS-LXMLCLEAN
 worktree: D:\wt\llm-wiki-flywheel\T0-DEPS-LXMLCLEAN
 allow_paths:
